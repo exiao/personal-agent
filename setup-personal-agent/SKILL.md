@@ -1,45 +1,32 @@
 ---
 name: setup-personal-agent
-description: Set up or audit a persistent personal director in T3 Code with Pi or another provider, one private inbox, a local task board, delegated work, memory, and four scheduled jobs. Also restore or inspect Pi, Codex and Claude Code presets. Use for explicit setup or migration requests, not ordinary work or recurring runs.
+description: Set up, migrate or audit a T3 personal director. Inspect or restore Pi, Claude Code or Codex presets on explicit request. Not for routine work or scheduled runs.
 disable-model-invocation: true
 ---
 
 # Set up a personal agent
 
-Give the owner one place to ask for outcomes, review finished work and make decisions. Use the host's existing tools. This skill configures the director; it is not a daemon or a replacement system prompt.
+## Choose the task
 
-## Choose the scope
+- `pi`, `claude` or `codex`: follow only that [provider's instructions](references/providers.md), then stop. A restore covers that provider's config only. A snapshot saves settings without applying them. Ask which provider if unclear.
+- No target: start director discovery below. Never apply provider presets implicitly.
+- In either path, `--dry-run`, check, inspect and audit mean read-only. Report differences and stop. Never expose secrets or unrelated conversations.
 
-For `pi`, `codex`, `claude` or a provider snapshot, follow only the requested section of [provider setup](references/providers.md) and stop. `--dry-run`, check and inspect are read-only. An explicit restore authorizes only that provider's configuration, not schedules, account changes or unrelated installs. For a bare invocation, proceed with director discovery below. Never apply global presets implicitly.
+## Set up the director
 
-## 1. Discover before changing anything
+1. Read project and provider instructions. Check the host, T3 projects, thread, providers, skills, board and schedules. Check other schedulers only with permission.
+2. Confirm missing choices together. Ask for a name, private workspace, inbox, time zone, [priorities](references/responsibilities.md), allowed projects, exclusions, quiet data sources, providers and usage limits. Default to private drafts and offline tests. Get approval before global edits, installs, migrations or automation.
+3. Back up affected files privately. Reuse the project and inbox without moving the checkout. Ignore `.agent/` in Git before adding preferences, memory, runs, artifacts or archives. Fill the [director template](templates/DIRECTOR.md) as private `DIRECTOR.md`. Include only selected duties, projects, evidence, outputs and review times.
+4. Use one local board with exclusive claims. Record access steps without credentials. Migrate only confirmed unfinished work. Preserve holds, evidence, dates and dependencies, never permissions. Compare totals and sample records before retiring anything. Get approval before disabling old systems.
+5. Point project instructions to the private playbook. Preserve existing rules, working directories and delegated roles. Never start jobs on session startup. [Connect only required tools](references/integrations.md). Report blockers and continue independent work.
 
-Read the existing project and provider instructions. Inventory the intended machine, T3 projects, current thread, available providers, installed skills, existing board and schedules. Check for overlapping work in other schedulers only if authorized. Don't open secrets or unrelated conversations. An audit stops at findings.
+## Verify before scheduling
 
-For setup, propose defaults together and confirm missing choices in one short exchange:
+- Check for placeholders and tracked private data. If authorized, verify a fresh session reads the workspace without starting work. Flag untested steps.
+- On a disposable board, test exclusive claims, blocked work and persistence across restart. Never restart live services. Serialize single-writer boards explicitly.
+- Simulate an unfinished worker, expired lease, missing artifact, duplicate deadline and held item. Reject duplicate dispatch and false completion. Verify one real artifact opens for the owner.
+- Preview a decision-focused morning brief locally. Skip internal IDs and all-clear messages. Send nothing externally.
 
-- Name, private project or folder, inbox, timezone and first three outcomes. Pick relevant items from [the responsibilities menu](references/responsibilities.md). Don't assume the owner runs a business.
-- Allowed projects, non-notifying data sources, excluded folders, approved providers and subscription limits. Start with local drafts and offline tests only. Ask before changing global defaults, installing software, migrating personal data or enabling recurring work.
-- Offer the four jobs in [the T3 guide](references/t3.md). Explain expected run volume, host availability, notifications and provider usage. If the user only wants files, create no schedules.
+Explain [job frequency, host needs, notifications and usage](references/t3.md). Schedule only approved jobs, never for files-only requests. Reconcile existing resources by ID. Verify prompts, enabled states, local next runs, inbox and isolation. Track first-run verification and a week-one review on the board, not as extra jobs.
 
-## 2. Create the smallest working setup
-
-1. Use a private workspace the owner controls. Reuse an existing project and inbox when possible. Suggested names: Personal Agent and Director. Don't move a checkout to rename a project. Keep source and settings out of public repositories. Save a private rollback copy before modifying existing files.
-2. Copy [the director template](templates/DIRECTOR.md) into the workspace as `DIRECTOR.md`. Fill every configuration field with the owner's choices. Append only the selected responsibilities with project, evidence source, expected output and review timing. Remove unused examples. Keep a private `.agent/` directory for `preferences.md`, `memory.md`, `runs/`, `artifacts/` and `archive/`. Ignore it in Git before writing personal data. Keep the installation folder generic.
-3. Select **one** local work register. Prefer an existing maintained system with exclusive claims; see the T3 guide for local Vercel Board. Record the tested access method, not a credential. Migrate only confirmed unfinished work. Preserve holds, evidence, dates and dependencies. Never import permissions. Reconcile totals and sample the resulting records before retiring anything. Do not disable legacy systems without approval.
-4. For session continuity, add a short pointer in the chosen project's supported instructions. For an explicitly requested global default, adapt that pointer to each authorized provider's user instructions. Don't replace unrelated rules. Example:
-
-   > In top-level interactive sessions, act as my director. For personal work consult `<absolute private workspace>/DIRECTOR.md` and relevant preferences. Preserve the current project and delegated roles. Never start a scheduled run on session startup.
-
-5. Connect only what a selected objective needs. Follow [integration and delegation guidance](references/integrations.md). If any dependency is missing, identify the specific blocked feature and continue safe independent work. No custom scheduler, proxy, memory database or extension is required.
-6. Run the checks below. If authorized, configure jobs with [the four prompts](references/t3.md). Re-running setup reconciles the same resources by ID. Do not create duplicate threads, jobs, instruction blocks or work items.
-
-## 3. Prove it works
-
-- Verify the rendered playbook has no placeholders, personal data hasn't entered tracked files, and a fresh authorized session can read the right workspace without starting work. If a fresh session isn't available, say so.
-- In a disposable local board, check that only one claimant wins, blocked work stays blocked and a completed item survives restart. Never restart a live service to test it. With a single-writer fallback, require explicit serialization instead of claiming atomicity.
-- With synthetic input, simulate an unfinished worker, an expired lease, a success without an artifact, a duplicate deadline and a held item. Expect no duplicate dispatch or false completion. Verify a valid result against its actual artifact. Confirm the owner can open it.
-- Preview the morning brief locally. A useful example: “Checkout fails on expired cards. The patch passes the regression test. I recommend staging it before Friday's promotion.” Reject internal task numbers and all-clear messages. Don't test by sending anything externally.
-- Read back job IDs, prompts, enabled state, next runs in local time, inbox binding and background isolation where available. A registration is not a completed run. Record first-run verification and a week-one usefulness review in the register, not as new jobs.
-
-Finish with the inbox, verified features, blockers and how to pause. For rollback, pause only jobs created here, reconcile active workers, remove only owned instruction pointers and revert settings from the scoped backup. Retain private records unless the owner explicitly requests deletion.
+Report the inbox, verified results, blockers and pause steps. To undo, pause only new jobs, reconcile workers, remove owned pointers and restore scoped backups. Keep private records unless deletion is explicit.
