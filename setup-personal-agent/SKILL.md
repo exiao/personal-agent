@@ -1,12 +1,16 @@
 ---
 name: setup-personal-agent
-description: Set up or audit a persistent personal director in T3 Code with Pi or another provider, one private inbox, a local task board, delegated work, memory, and four scheduled jobs. Use for explicit setup or migration requests, not ordinary work or recurring runs.
+description: Set up or audit a persistent personal director in T3 Code with Pi or another provider, one private inbox, a local task board, delegated work, memory, and four scheduled jobs. Also restore or inspect Pi, Codex and Claude Code presets. Use for explicit setup or migration requests, not ordinary work or recurring runs.
 disable-model-invocation: true
 ---
 
 # Set up a personal agent
 
 Give the owner one place to ask for outcomes, review finished work and make decisions. Use the host's existing tools. This skill configures the director; it is not a daemon or a replacement system prompt.
+
+## Choose the scope
+
+For `pi`, `codex`, `claude` or a provider snapshot, follow only the requested section of [provider setup](references/providers.md) and stop. `--dry-run`, check and inspect are read-only. An explicit restore authorizes only that provider's configuration, not schedules, account changes or unrelated installs. For a bare invocation, proceed with director discovery below. Never apply global presets implicitly.
 
 ## 1. Discover before changing anything
 

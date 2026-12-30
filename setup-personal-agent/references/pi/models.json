@@ -1,0 +1,629 @@
+{
+  "providers": {
+    "opencode-free": {
+      "name": "OpenCode Free",
+      "baseUrl": "https://opencode.ai/inference/openai/v1",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "big-pickle",
+          "reasoning": true,
+          "contextWindow": 200000,
+          "maxTokens": 32000,
+          "compat": {
+            "supportsStore": false,
+            "supportsStrictMode": true,
+            "maxTokensField": "max_tokens"
+          }
+        },
+        {
+          "id": "deepseek-v4.1-flash-free",
+          "reasoning": true,
+          "contextWindow": 200000,
+          "maxTokens": 32000,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "flint-v1.1-free",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 262144
+        },
+        {
+          "id": "hy4-flash-free",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 65536,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "iceman-free",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 131072
+        },
+        {
+          "id": "mimo-v2.6-flash-free",
+          "reasoning": true,
+          "contextWindow": 200000,
+          "maxTokens": 32000,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "muse-ember-1.1-free",
+          "api": "openai-responses",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 270000,
+          "input": [
+            "text",
+            "image"
+          ]
+        },
+        {
+          "id": "nemotron-3.5-lightning-free",
+          "reasoning": true,
+          "contextWindow": 262144,
+          "maxTokens": 131072
+        },
+        {
+          "id": "nemotron-3.5-super-vl-free",
+          "reasoning": true,
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "input": [
+            "text",
+            "image"
+          ]
+        }
+      ],
+      "apiKey": "${PI_OPENCODE_FREE_API_KEY}"
+    },
+    "hermes-claude": {
+      "baseUrl": "http://127.0.0.1:18801",
+      "api": "anthropic-messages",
+      "models": [
+        {
+          "id": "claude-fable-5-1",
+          "name": "Claude Fable 5.1",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "max",
+            "off": null
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true
+          }
+        },
+        {
+          "id": "claude-fable-5-2",
+          "name": "Claude Fable 5.2",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "xhigh": "xhigh",
+            "max": "max",
+            "off": null
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true,
+            "allowedFallbackModels": [
+              {
+                "provider": "anthropic",
+                "model": "claude-opus-5",
+                "cost": {
+                  "input": 5,
+                  "output": 25,
+                  "cacheRead": 0.5,
+                  "cacheWrite": 6.25
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "claude-haiku-5-5",
+          "name": "Claude Haiku 5.5",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsTemperature": false,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true
+          }
+        },
+        {
+          "id": "claude-opus-5-5",
+          "name": "Claude Opus 5.5",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max",
+            "off": null
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsTemperature": false,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true
+          }
+        },
+        {
+          "id": "claude-opus-5-6",
+          "promptCache": {
+            "long": 3600
+          },
+          "cost": {
+            "input": 4,
+            "output": 20,
+            "cacheRead": 0.2,
+            "cacheWrite": 8
+          },
+          "name": "Claude Opus 5.6",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max",
+            "off": null
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsTemperature": false,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true
+          }
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "name": "Claude Sonnet 5.5",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max",
+            "off": null
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsTemperature": false,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true
+          }
+        },
+        {
+          "id": "claude-sonnet-5-6",
+          "name": "Claude Sonnet 5.6",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max",
+            "off": null
+          },
+          "compat": {
+            "forceAdaptiveThinking": true,
+            "supportsTemperature": false,
+            "supportsMidConvoEffort": true,
+            "supportsMidConvoSystemMessages": true,
+            "supportsMidConvoToolChanges": true,
+            "supportsStrictTools": true
+          }
+        }
+      ],
+      "apiKey": "${PI_HERMES_CLAUDE_API_KEY}"
+    },
+    "hermes-muse": {
+      "baseUrl": "http://127.0.0.1:18803/v1",
+      "api": "openai-responses",
+      "models": [
+        {
+          "id": "muse-ember-1.0",
+          "name": "Muse Ember (Muse Code proxy)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 524288,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1 (Muse Code proxy)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 524288,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        },
+        {
+          "id": "muse-spark-1.1",
+          "name": "Muse Spark 1.1 (Muse Code proxy)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          }
+        },
+        {
+          "id": "muse-spark-1.2",
+          "name": "Muse Spark 1.2 (Muse Code proxy)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          }
+        },
+        {
+          "id": "muse-spark-1.3",
+          "name": "Muse Spark 1.3 (Muse Code proxy)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        },
+        {
+          "id": "muse-wonder-1.0",
+          "name": "Muse Wonder (Muse Code proxy)",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          }
+        }
+      ],
+      "apiKey": "${PI_HERMES_MUSE_API_KEY}"
+    },
+    "opencodex": {
+      "baseUrl": "http://127.0.0.1:10100/v1",
+      "api": "openai-completions",
+      "compat": {
+        "sendSessionAffinityHeaders": true,
+        "supportsDeveloperRole": false
+      },
+      "models": [
+        {
+          "id": "agy-cli/helium",
+          "name": "Gemini Helium (Antigravity) (agy-cli)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 32000
+        },
+        {
+          "id": "agy-cli/neon",
+          "name": "Gemini 4 Neon (Antigravity) (agy-cli)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": null
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 32000
+        },
+        {
+          "id": "gpt-6-luna",
+          "promptCache": {
+            "short": 1800
+          },
+          "name": "gpt-6-luna (native)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "contextWindow": 872000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gpt-6-luna--fast",
+          "promptCache": {
+            "short": 1800
+          },
+          "name": "gpt-6-luna Fast (native)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "contextWindow": 872000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "promptCache": {
+            "short": 1800
+          },
+          "name": "gpt-6.2-sol (native)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "contextWindow": 872000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gpt-6.2-sol--fast",
+          "promptCache": {
+            "short": 1800
+          },
+          "name": "gpt-6.2-sol Fast (native)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "contextWindow": 872000,
+          "maxTokens": 128000
+        },
+        {
+          "id": "gpt-6.3-astra",
+          "promptCache": {
+            "short": 1800
+          },
+          "compat": {
+            "promptCacheKeyMode": "enabled",
+            "supportsLongCacheRetention": false
+          },
+          "name": "gpt-6.3-astra (native)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "contextWindow": 872000,
+          "maxTokens": 32000
+        },
+        {
+          "id": "gpt-6.3-astra--fast",
+          "promptCache": {
+            "short": 1800
+          },
+          "compat": {
+            "promptCacheKeyMode": "enabled",
+            "supportsLongCacheRetention": false
+          },
+          "name": "gpt-6.3-astra Fast (native)",
+          "input": [
+            "text",
+            "image"
+          ],
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "contextWindow": 872000,
+          "maxTokens": 32000
+        }
+      ],
+      "apiKey": "${PI_OPENCODEX_API_KEY}"
+    }
+  }
+}

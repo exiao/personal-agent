@@ -10,6 +10,10 @@ Paste this into T3 Code, Pi, Codex or Claude Code:
 
 Or [download the ZIP](https://github.com/exiao/personal-agent/archive/refs/heads/main.zip), extract it and follow the [installation instructions](setup-personal-agent/README.md). Copy only the inner `setup-personal-agent` folder.
 
+## Optional provider setup
+
+Use the same skill to configure just one provider without creating schedules. Start with `$setup-personal-agent pi --dry-run`, then `$setup-personal-agent pi` to restore. Substitute `codex` for the Codex preset or `claude` to restore your own private snapshot. Use `claude snapshot` on the source machine first. See [provider setup](setup-personal-agent/references/providers.md) for dependencies, verification and private files.
+
 ## What it does
 
 | Job | Suggested schedule | Purpose |
