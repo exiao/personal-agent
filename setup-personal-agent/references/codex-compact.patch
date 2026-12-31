@@ -75,6 +75,16 @@
  export type BuiltInResponsesCompactionApi = (typeof RESPONSES_COMPACTION_APIS)[number];
  export type ResponsesCompactionApi = BuiltInResponsesCompactionApi;
  export type ResponsesCompactionProfile = "codex-responses-v1" | "openai-responses-v1";
+@@ -55,5 +62,9 @@
+     apiProfiles?: Readonly<Record<string, "codex-responses-v1">>;
+   },
+ ): CompactionRoute {
++  // Preset patch: pi-cc-compaction owns every other model, including Responses models from other providers.
++  if (model && !(model.provider === "opencodex" && model.api === "openai-responses")) {
++    return { kind: "native", reason: "pi-cc-compaction handles this model" };
++  }
+   return resolveCompactionRouteForApi(model?.api, options);
+ }
 --- a/src/remote-types.ts
 +++ b/src/remote-types.ts
 @@ -8,7 +8,7 @@

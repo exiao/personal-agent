@@ -116,21 +116,39 @@ for file in sorted(src.rglob('*')):
 
 os.umask(0o077)
 installed = install_codex_compact()  # Before the settings that depend on it.
-for target, before, after in changes:
-    print('Would restore' if dry else 'Restoring', target)
-    if dry:
-        continue
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if (target.read_bytes() if target.exists() else None) != before:
-        raise SystemExit(f'Concurrent edit: {target}')
-    if before is not None:
-        with target.with_name(f'{target.name}.bak-{time.time_ns()}').open('xb') as backup:
-            backup.write(before)
-    temp = target.with_name(f'.{target.name}.{os.getpid()}.tmp')
-    with temp.open('xb') as out:
-        out.write(after)
-    temp.replace(target)
-    if target.read_bytes() != after:
-        raise SystemExit(f'Failed verification: {target}')
+staged, done = [], []
+try:
+    for target, before, after in changes:
+        print('Would restore' if dry else 'Restoring', target)
+        if dry:
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temp = target.with_name(f'.{target.name}.{os.getpid()}.tmp')
+        staged.append((temp, target, before, after))
+        with temp.open('xb') as out:
+            out.write(after)
+        if before is not None:
+            with target.with_name(f'{target.name}.bak-{time.time_ns()}').open('xb') as backup:
+                backup.write(before)
+    for temp, target, before, after in staged:
+        if (target.read_bytes() if target.exists() else None) != before:
+            raise SystemExit(f'Concurrent edit: {target}')
+        temp.replace(target)
+        done.append((target, before, after))
+        if target.read_bytes() != after:
+            raise SystemExit(f'Failed verification: {target}')
+except BaseException:
+    # Settings, models and extensions depend on each other: put back every file replaced so far.
+    for target, before, after in reversed(done):
+        if target.exists() and target.read_bytes() != after:
+            print('Left alone, changed by someone else:', target)
+        elif before is None:
+            target.unlink(missing_ok=True)
+        else:
+            target.write_bytes(before)
+    raise
+finally:
+    for temp, *_ in staged:
+        temp.unlink(missing_ok=True)
 if not changes and not installed:
     print('Pi preset already matches:', root)
