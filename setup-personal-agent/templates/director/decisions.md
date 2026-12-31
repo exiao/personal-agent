@@ -11,4 +11,6 @@ The interactive director in the owner's chat asks for decisions and records the 
 3. End the turn with the question as normal text: a short label, the options and your recommendation. Don't reopen the card.
 4. End later updates with a one-line “Waiting on you” list until they answer.
 
+**Ready pull requests.** Ask for the merge as soon as reviews and checks pass on the current head. When the owner says yes, recheck the approved head, checks, conflicts and holds, then merge right away in that chat if permitted, or hand it to Execute.
+
 **The answer.** Silence, a timeout, a cancelled card or a deferral approves nothing. Match a late answer to the current item and revision, and recheck holds before acting. For a pull request, record its link and the exact head the owner approved. Report the result, then close the item only with proof.

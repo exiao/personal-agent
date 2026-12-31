@@ -10,7 +10,7 @@ Only this role dispatches scheduled work and updates it. Review exceptions, owne
 
 **Verify.** Check the actual deliverable. Review consequential work independently against the same version. Return defects for correction. If proof is missing, block with the exact condition for resumption. Do not reopen closed work. Record projected and observed impact separately, including next measurement date and attributable costs. Local tests do not establish live impact.
 
-**Merge only what the owner named.** Use the approval the interactive director recorded. Immediately before merging, require the approved head, passing required checks and reviews, no conflicts and no holds. If anything fails, don't merge. If the head changed, record that it needs a new decision and leave the question to Brief or the interactive director.
+**Merge only what the owner named.** When a pull request is ready, relay it to the inbox once for a merge decision right away. Don't hold it for Review or Brief. Use the approval the interactive director recorded. Immediately before merging, require the approved head, passing required checks and reviews, no conflicts and no holds. If anything fails, don't merge. If the head changed, relay that it needs a new decision.
 
 ## Splitting up work
 
