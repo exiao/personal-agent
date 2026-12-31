@@ -8,7 +8,7 @@ For Pi and Claude restores, review the script's `--dry-run` first. For inspectio
 
 Run `python3 scripts/apply_pi.py --dry-run`. The target is `$PI_CODING_AGENT_DIR` or `~/.pi/agent`. Existing endpoints and credentials stay local. Check proxy ports and report missing sign-ins. OpenCodex, Hermes, T3 and shared skills require separate setup.
 
-After restore, use a trusted directory. Starting Pi resolves npm dependencies. Verify `pi list` shows `pi-skill-lazy@0.5.3` or the local lazy package and **filtered** `pi-cc-compaction@0.3.1`. Keep it filtered. `codex-compaction.ts` loads it once and overrides a private method. Test before upgrades.
+After restore, use a trusted directory. Starting Pi resolves npm dependencies. Verify `pi list` shows `pi-skill-lazy@0.5.3` or the local lazy package and **filtered** `pi-cc-compaction@0.3.1`. Keep it filtered. `codex-compaction.ts` loads it once and overrides a private method. `pi-ask-user@0.19.0` adds question cards, and `ask-timeout.ts` closes unanswered ones after three minutes through a hidden option. A card can close while someone is typing. Test both before upgrades.
 
 ```sh
 agent=${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}
@@ -19,7 +19,7 @@ Require `idle checks passed`. At 100K tokens, idle timers count from the last re
 
 ### Pi snapshot
 
-Review the live Pi agent directory's `extensions/{codex-compaction,opus-cache}.ts` and `check-idle.ts` before copying to `references/pi/`. Update settings and model templates selectively. Keep filtered, pinned npm sources, public or loopback endpoints and environment placeholders. Never copy live `models.json`, auth, sessions or databases. Keep `skill-lazy.json` under `~/.config/setup-personal-agent/` for private transfer and automatic merge. Check for secrets, local paths and commands. Test restore with a temporary `PI_CODING_AGENT_DIR`.
+Review the live Pi agent directory's `extensions/{ask-timeout,codex-compaction,opus-cache}.ts` and `check-idle.ts` before copying to `references/pi/`. Update settings and model templates selectively. Keep filtered, pinned npm sources, public or loopback endpoints and environment placeholders. Never copy live `models.json`, auth, sessions or databases. Keep `skill-lazy.json` under `~/.config/setup-personal-agent/` for private transfer and automatic merge. Check for secrets, local paths and commands. Test restore with a temporary `PI_CODING_AGENT_DIR`.
 
 ## Claude Code
 

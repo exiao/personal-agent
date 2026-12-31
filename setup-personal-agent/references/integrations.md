@@ -8,6 +8,18 @@ Use T3's provider catalog to verify available routes before delegating. Pi can d
 
 A laptop asleep or disconnected cannot be assumed to run schedules. To use another machine, ask permission to link the environment in T3. Confirm checkout, read access, resources, task state and actual model availability on that machine. Keep one scheduler host and one authoritative register. Loopback on a remote worker is not the director's board. Never transfer the entire credential set. Reconcile old schedules and workers before moving execution. More machines do not imply more subscription capacity.
 
+## Splitting up work
+
+Default to one bounded worker per task. When a job splits into independent slices, run them together:
+
+1. Define done, then split the work so slices don't overlap. To compare approaches, give several workers the same brief and set the selection rule first.
+2. Start the workers together, within the host's limits. Give each one that edits code its own worktree. Take turns on heavy jobs.
+3. Make each brief stand alone: goal, scope, exact commit, restrictions, how to verify and what to report. No further delegation.
+4. Ask for `PASS`, `ISSUES` or `BLOCKED` with evidence. Retry a missing or unproven result once, then report the gap.
+5. Verify the results and give the owner one combined report.
+
+For one large job with a clear finish line, give a single lead the whole thing at a higher effort setting instead. Don't run other workers on it at the same time. Have a fresh worker on a different model review the result. Higher settings use more quota, so stay within the owner's limits.
+
 ## Skills and Pi
 
 Use an existing shared skills folder. Inspect current search paths before adding one. For Pi, the user settings `skills` array can include `~/.codex/skills` if that is the chosen source. Merge rather than overwrite, preserve explicit-only flags, and test discovery in a fresh session. Don't replace existing folders with symlinks without consent. Keep personal defaults and provider-specific instructions separate from this distributable skill.

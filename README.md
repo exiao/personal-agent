@@ -21,8 +21,9 @@ Use the same skill to configure just one provider without creating schedules. St
 | Supervise | Hourly | Check that work actually finished and flag blockers. |
 | Execute | Every three hours | Advance priorities, delegate work and verify results. |
 | Remember | Daily | Keep decisions and preferences current. |
+| Review | Daily, before Brief | Check open pull requests and prepare decisions. Never merges. |
 | Brief | Each morning | Bring you decisions, finished work and today's priorities. |
 
-Choose from [23 example responsibilities](setup-personal-agent/references/responsibilities.md) or define your own. Start with one or two. The [director template](setup-personal-agent/templates/DIRECTOR.md) defaults to private drafts and offline tests. Keep your personalized copy outside this repository.
+Choose from [23 example responsibilities](setup-personal-agent/references/responsibilities.md) or define your own. Start with one or two. The [director template](setup-personal-agent/templates/DIRECTOR.md) holds the shared rules, with one short file per job. It defaults to private drafts and offline tests. Keep your personalized copy outside this repository.
 
 [T3 Code setup](setup-personal-agent/references/t3.md) · [Optional integrations](setup-personal-agent/references/integrations.md)

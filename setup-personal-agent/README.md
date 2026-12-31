@@ -10,6 +10,6 @@ Give your AI assistant a private inbox, a work queue and a daily briefing. It ca
 
 Try this first:
 
-> Help me set up a personal agent. Ask about my goals, time zone and approval limits. Start with a preview of the four jobs and a sample morning briefing. Don't schedule anything until I approve.
+> Help me set up a personal agent. Ask about my goals, time zone and approval limits. Start with a preview of the five jobs and a sample morning briefing. Don't schedule anything until I approve.
 
 T3 Code provides the scheduling and delegation features in this guide. Without them, use the playbook manually. The skill doesn't include a hosted service, accounts, API keys or private work history. The defaults allow local drafts and tests, not external actions. Review the instructions before granting access.
