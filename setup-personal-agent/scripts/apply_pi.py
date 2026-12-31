@@ -20,10 +20,11 @@ def merge(old, new):
 def models(old, new):
     providers = old.setdefault('providers', {})
     for name, preset in new['providers'].items():
+        known = name in providers
         live = providers.setdefault(name, {})
         for key, value in preset.items():
-            if key != 'models':
-                live.setdefault(key, value)  # Never redirect existing credentials.
+            if key != 'models' and not (known and key == 'apiKey'):
+                live.setdefault(key, value)  # Never redirect existing credentials or sign-ins.
         if live.get('apiKey') == preset['apiKey']:
             print('Check provider auth:', name, preset['apiKey'])
         rows = live.setdefault('models', [])

@@ -1,6 +1,6 @@
 # Choose outcomes, not 23 separate jobs
 
-Pick a few priorities. For each, specify project, evidence, cadence, deliverable and what counts as done. Revisit the rest only if useful. An owner with no company might instead choose research, writing, deadline reminders or a personal project. Example: “Every Thursday, check public event listings against my interests. Bring back up to three links with dates, price and a reason to attend. Never register.”
+Pick a few priorities. For each, specify project, evidence, cadence, deliverable and what counts as done. Research, writing, deadline reminders and personal projects work as well as business goals. Example: “Every Thursday, check public event listings against my interests. Bring back up to three links with dates, price and a reason to attend. Never register.”
 
 1. Marketing: draft a channel-specific post from a verified product improvement, with a clear next step.
 2. Ads: compare spend, attribution delay and acquisition cost. Draft a challenger and recommend hold, test or stop without touching campaigns.
@@ -9,7 +9,7 @@ Pick a few priorities. For each, specify project, evidence, cadence, deliverable
 5. Pull requests: prepare a patch, failing then passing regression, description and rollback. Check conflicts, reviews and CI on the exact head.
 6. Writing: deliver a sourced article, guide or newsletter in the owner's preferred voice.
 7. Bookmarks: review authorized saved posts, deduplicate and recommend whether to install or improve a skill. Check provenance. Don't execute linked code.
-8. Distribution: find current public questions the product genuinely helps answer. Provide direct links, community rules and useful draft replies disclosing affiliation. Never post.
+8. Distribution: find current public questions the product helps answer. Provide direct links, community rules and useful draft replies disclosing affiliation. Never post.
 9. Error tracking: triage changed production issues by affected people and severity. Reproduce locally and test a fix. Do not resolve issues remotely.
 10. Job reliability: distinguish dispatch, runtime and delivery failures. Test a retry-safe fix offline, never replay production.
 11. Performance: measure the same representative workload before and after a local change. Check correctness.

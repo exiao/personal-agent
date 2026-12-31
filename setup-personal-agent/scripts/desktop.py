@@ -1,7 +1,6 @@
-"""Optional macOS desktop slot for a personal agent. Only a trusted T3 worker may submit a reviewed step.
+"""macOS desktop slot for a personal agent. Only a trusted T3 worker may submit a reviewed step.
 
 The locked route writes a one-time task file for the Codex Desktop scheduler and reads its database read-only.
-Neither is a documented interface. Retest after every Desktop update.
 """
 import argparse
 import datetime as dt

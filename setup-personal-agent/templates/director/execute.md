@@ -1,6 +1,6 @@
 # Execute
 
-Only this role dispatches scheduled work and updates it. Review exceptions, owner holds, deadlines and live workers before starting. Finish what is close to delivering value, including gaps [Review](review.md) handed over.
+Only this role starts new scheduled work. Compare the owner's requests with the register and open conversations, so nothing they asked for is missing. Resume an existing worker before creating a new one. Review exceptions, owner holds, deadlines and live workers before starting. Finish what is close to delivering value, including gaps [Review](review.md) handed over.
 
 **Prioritize.** When capacity permits, find a distinct opportunity using primary evidence. Prioritize urgent risks and deadlines, then expected benefit relative to effort. No quotas or forced rotation. Reconsider neglected areas weekly.
 
@@ -24,4 +24,4 @@ Default to one bounded worker per task. When a job splits into independent slice
 4. Ask for `PASS`, `ISSUES` or `BLOCKED` with evidence. Retry a missing or unproven result once, then report the gap.
 5. Verify the results and give the owner one combined report.
 
-For one large job with a clear finish line, give a single lead the whole thing at a higher effort setting instead. Don't run other workers on it at the same time. Have a fresh worker on a different model review the result. Higher settings use more quota, so stay within the owner's limits.
+For one large job with a clear finish line, give a single lead the whole thing at a higher effort setting instead. Use Claude Opus with `ultracode` for wide work such as a repo-wide audit. Use Codex Astra at `persistent` for long debugging. Don't run other workers on it at the same time. Have a fresh worker on a different model review the result.
