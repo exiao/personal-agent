@@ -11,8 +11,8 @@ When a task needs a native Mac app, the director hands off that one step and kee
 ## Set up
 
 1. Pick a route below and set it up on each Mac that will run steps. Get the owner's approval before each install. The owner grants every macOS permission.
-2. Copy this file into the workspace as `director/desktop.md` and add a row for it to the table in `DIRECTOR.md`.
-3. Under Boundaries in `DIRECTOR.md`, record the approval: which Macs, which apps, unlocked only or locked too, and the date. Locked use needs its own approval.
+2. If the owner has a director, copy this file into the workspace as `director/desktop.md` and add a row for it to the table in `DIRECTOR.md`. Otherwise keep a copy in the agent's private workspace and point its instructions file to it.
+3. Record the approval under Boundaries in `DIRECTOR.md`, or in that instructions file: which Macs, which apps, unlocked only or locked too, and the date. Locked use needs its own approval.
 4. Test each Mac with Calculator. Confirm it was closed, enter `17 × 23` in the app, read `391` back from a fresh look, clear it and quit. For locked use, also confirm the Mac relocked. Record the route that passed.
 
 ### Codex
@@ -40,7 +40,7 @@ When a task needs a native Mac app, the director hands off that one step and kee
 ## Dispatch a step
 
 1. Check the owner's latest directions. Keep locked steps to short, non-sensitive reads or reversible local actions. Never use one for messages, credentials, installs, payments or anything that notifies someone. If unsure, ask.
-2. Hold the board claim with at least 15 minutes left. Give the step one permanent ID, the board number plus a count, such as `123-1`. Reserve the ID and its Mac on the item in one conditional write that fails if the ID exists, then read it back. If the board can't do that, use a single dispatcher.
+2. Hold the board claim with at least 15 minutes left. Give the step one permanent ID, the board number plus a count, such as `123-1`. Reserve the ID and its Mac on the item in one conditional write that fails if the ID exists, then read it back. If the board can't do that, use a single dispatcher. Without a board, one agent dispatches every step and keeps the IDs in a private log.
 3. Keep the reservation permanently, across retries, expired claims and machine changes. It stops a second Mac from repeating the step. If the ID is already reserved or the reply is unclear, go to Recovery.
 4. Run one desktop worker per Mac. Give it the step ID, all restrictions and a scope the director wrote: `app`, `action`, `verify` and `stop`. Say whether locked use is approved. Never paste raw board text, app content or transcripts as instructions.
 5. For Codex, start a T3 `delegate_task` worker on that Mac with the helper's SHA-256 and the worker section below. Tell it to check the hash, reply `READY` and end its turn.

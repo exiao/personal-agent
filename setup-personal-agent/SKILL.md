@@ -9,8 +9,9 @@ disable-model-invocation: true
 ## Choose the task
 
 - `pi`, `claude` or `codex`: follow only that [provider's instructions](references/providers.md), then stop. A restore covers that provider's config only. A snapshot saves settings without applying them. Ask which provider if unclear.
+- Mac desktop control only: follow [desktop control](references/desktop.md), then stop. Skip provider restores, director setup and scheduling.
 - No target: start director discovery below. Never apply provider presets implicitly.
-- In either path, `--dry-run`, check, inspect and audit mean read-only. Report differences and stop. Never expose secrets or unrelated conversations.
+- In every path, `--dry-run`, check, inspect and audit mean read-only. Report differences and stop. Never expose secrets or unrelated conversations.
 
 ## Set up the director
 
