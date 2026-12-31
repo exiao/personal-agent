@@ -19,6 +19,9 @@ planner.plan = function (ctx: IdleContext) {
 // GPT models compact through dot-packages/codex-compact (settings: pi-codex-compact.json). pi-cc-compaction
 // keeps every other model, plus the idle timer for both.
 const usesCodex = (model: any) => model?.provider === 'opencodex' && model.api === 'openai-responses';
+// It also keeps a chat that moved to another model until its checkpoint has become a readable summary.
+const codexOwns = (model: any, entries: any[]) => usesCodex(model)
+  || entries.findLast((entry) => entry.type === 'compaction')?.details?.kind === 'pi-codex-remote-compaction';
 
 // True when something was edited or removed after leafId from the part of the chat leafId had already sent.
 const editedSince = (entries: any[], leafId?: string | null) => {
@@ -52,7 +55,7 @@ function background(pi: ExtensionAPI) {
     const { model, modelRegistry, sessionManager, cwd, ui } = ctx;
     const tokens = ctx.getContextUsage()?.tokens;
     const limit = limitFor(model);
-    if (usesCodex(model) || job || !tokens || !limit || tokens < limit - lead(limit) || !active()) return;
+    if (job || !tokens || !limit || tokens < limit - lead(limit) || !active() || codexOwns(model, sessionManager.getBranch())) return;
     const plan = forkPlan(sessionManager.getSessionId(), model as any);
     if (!plan.ok) return;
     const abort = new AbortController();
@@ -97,7 +100,7 @@ export default function (pi: ExtensionAPI) {
   compact(new Proxy(pi, {
     get: (target, name) => name !== 'on' ? Reflect.get(target, name) : (event: string, handler: any) =>
       target.on(event as any, event !== 'session_before_compact' ? handler
-        : async (e: any, ctx: any) => usesCodex(ctx.model) ? undefined : (await prepared(e, ctx)) ?? handler(e, ctx)),
+        : async (e: any, ctx: any) => codexOwns(ctx.model, e.branchEntries) ? undefined : (await prepared(e, ctx)) ?? handler(e, ctx)),
   }));
   prepared = background(pi); // After compact(pi): its turn_end records the request this one reuses.
   // pi-cc-compaction overrides native model settings. Apply Codex's limit after it loads.

@@ -124,8 +124,8 @@ try:
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         temp = target.with_name(f'.{target.name}.{os.getpid()}.tmp')
-        staged.append((temp, target, before, after))
         with temp.open('xb') as out:
+            staged.append((temp, target, before, after))
             out.write(after)
         if before is not None:
             with target.with_name(f'{target.name}.bak-{time.time_ns()}').open('xb') as backup:
@@ -140,10 +140,10 @@ try:
 except BaseException:
     # Settings, models and extensions depend on each other: put back every file replaced so far.
     for target, before, after in reversed(done):
-        if target.exists() and target.read_bytes() != after:
+        if not target.exists() or target.read_bytes() != after:
             print('Left alone, changed by someone else:', target)
         elif before is None:
-            target.unlink(missing_ok=True)
+            target.unlink()
         else:
             target.write_bytes(before)
     raise
