@@ -16,6 +16,10 @@ planner.plan = function (ctx: IdleContext) {
   if (this.ready(ctx)) return { due: c.at + idleDelayMs(c.ttlMs), requestAt: c.at };
 };
 
+// GPT models compact through dot-packages/codex-compact (settings: pi-codex-compact.json). pi-cc-compaction
+// keeps every other model, plus the idle timer for both.
+const usesCodex = (model: any) => model?.provider === 'opencodex' && model.api === 'openai-responses';
+
 // True when something was edited or removed after leafId from the part of the chat leafId had already sent.
 const editedSince = (entries: any[], leafId?: string | null) => {
   const leaf = entries.findIndex((entry) => entry.id === leafId);
@@ -48,7 +52,7 @@ function background(pi: ExtensionAPI) {
     const { model, modelRegistry, sessionManager, cwd, ui } = ctx;
     const tokens = ctx.getContextUsage()?.tokens;
     const limit = limitFor(model);
-    if (job || !tokens || !limit || tokens < limit - lead(limit) || !active()) return;
+    if (usesCodex(model) || job || !tokens || !limit || tokens < limit - lead(limit) || !active()) return;
     const plan = forkPlan(sessionManager.getSessionId(), model as any);
     if (!plan.ok) return;
     const abort = new AbortController();
@@ -93,7 +97,7 @@ export default function (pi: ExtensionAPI) {
   compact(new Proxy(pi, {
     get: (target, name) => name !== 'on' ? Reflect.get(target, name) : (event: string, handler: any) =>
       target.on(event as any, event !== 'session_before_compact' ? handler
-        : async (e: any, ctx: any) => (await prepared(e, ctx)) ?? handler(e, ctx)),
+        : async (e: any, ctx: any) => usesCodex(ctx.model) ? undefined : (await prepared(e, ctx)) ?? handler(e, ctx)),
   }));
   prepared = background(pi); // After compact(pi): its turn_end records the request this one reuses.
   // pi-cc-compaction overrides native model settings. Apply Codex's limit after it loads.
@@ -106,6 +110,7 @@ export default function (pi: ExtensionAPI) {
       const window = (model as { contextWindow?: number })?.contextWindow;
       if (model?.provider === 'opencodex' && model.id.startsWith('gpt-') && window && window > 500_000)
         base.reserveTokens = Math.max(base.reserveTokens, window - 500_000);
+      if (usesCodex(model)) base.keepRecentTokens = this.getCompactionKeepRecentTokens(model);
       return base;
     };
     proto.getCompactionSettings = Object.assign(settings, original, { codexLimit: true });

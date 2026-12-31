@@ -1,0 +1,6 @@
+{
+  "protocol": "remote-v2",
+  "asyncCompaction": true,
+  "modelAsyncCompactThresholdPercent": 49,
+  "checkpointRecovery": "summarize"
+}

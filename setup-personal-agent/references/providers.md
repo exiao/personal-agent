@@ -8,7 +8,7 @@ For Pi and Claude restores, review the script's `--dry-run` first. For inspectio
 
 Run `python3 scripts/apply_pi.py --dry-run`. The target is `$PI_CODING_AGENT_DIR` or `~/.pi/agent`. Existing endpoints and credentials stay local. Check proxy ports and report missing sign-ins. Set up OpenCodex, Hermes, T3 and shared skills separately. Sign in to AllModels in Pi to use the second-opinion model.
 
-After restore, use a trusted directory. Starting Pi resolves npm dependencies. Verify `pi list` shows `pi-skill-lazy@0.5.3` or the local lazy package and **filtered** `pi-cc-compaction@0.3.1`. Keep it filtered. `codex-compaction.ts` loads it once and overrides a private method. `pi-ask-user@0.19.0` adds question cards, and `ask-timeout.ts` closes unanswered ones after three minutes. Keep both packages at these versions and rerun the checks below before upgrading.
+After restore, use a trusted directory. Starting Pi resolves npm dependencies. Verify `pi list` shows `pi-skill-lazy@0.5.3` or the local lazy package **filtered** `pi-cc-compaction@0.3.1` and `./dot-packages/codex-compact`. Keep it filtered. `codex-compaction.ts` loads it once and overrides a private method. `pi-ask-user@0.19.0` adds question cards, and `ask-timeout.ts` closes unanswered ones after three minutes. Keep both packages at these versions and rerun the checks below before upgrading.
 
 ```sh
 agent=${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}
@@ -17,13 +17,15 @@ printf '%s\n' '{"type":"prompt","message":"/check-idle"}' | pi --mode rpc --no-s
 
 Require `idle checks passed`. At 100K tokens, idle timers count from the last request. OpenCodex GPT uses 22m30s and a 500K threshold. Main Opus 5.6 sessions use 45m and automatic thresholds. Unknown T3 roles fall back to ordinary caching.
 
-**Background compaction.** Near the limit, `codex-compaction.ts` prepares a summary from the prompt cache while the agent keeps working. It starts 75K tokens before the limit, or 15% before on smaller limits. Pi uses that summary when it compacts and keeps every later message word for word. If the summary is still running, Pi waits for it. If it fails or no longer fits, Pi runs its normal cached compaction. If earlier messages were edited or removed, Pi summarizes the edited chat instead. `/compact` with your own instructions always writes a fresh summary. In Pi threads this replaces T3's own background summary. Run `/reload` in open sessions to pick it up.
+**GPT models through OpenCodex** use Codex's own compaction. It replaces older messages with an encrypted checkpoint and keeps recent ones word for word. Pi prepares it in the background from about 427K tokens and compacts at 500K, or after 22m30s idle. Moving a compacted chat to another model makes one extra GPT call to write a readable summary. The restore script installs `@narumitw/pi-codex-compact@0.57.5` in `dot-packages/codex-compact` with [our patch](codex-compact.patch), which lets OpenCodex requests read the prompt cache. Settings are in `pi-codex-compact.json`. To go back, remove `"api": "openai-responses"` from the OpenCodex models in `models.json` and keep the package so compacted chats still open.
+
+**Other models** use `pi-cc-compaction`. Near the limit, `codex-compaction.ts` prepares a summary from the prompt cache while the agent keeps working. It starts 75K tokens before the limit, or 15% before on smaller limits. Pi uses that summary when it compacts and keeps every later message word for word. If the summary is still running, Pi waits for it. If it fails or no longer fits, Pi runs its normal cached compaction. If earlier messages were edited or removed, Pi summarizes the edited chat instead. `/compact` with your own instructions always writes a fresh summary. In Pi threads this replaces T3's own background summary. Run `/reload` in open sessions to pick it up.
 
 Use Node with `node:sqlite` for role detection.
 
 ### Pi snapshot
 
-Review the live Pi agent directory's `extensions/{ask-timeout,codex-compaction,opus-cache}.ts` and `check-idle.ts` before copying to `references/pi/`. Update settings and model templates selectively. Keep filtered, pinned npm sources, public or loopback endpoints and environment placeholders. Never copy live `models.json`, auth, sessions or databases. Keep `skill-lazy.json` under `~/.config/setup-personal-agent/` for private transfer and automatic merge. Check for secrets, local paths and commands. Test restore with a temporary `PI_CODING_AGENT_DIR`.
+Review the live Pi agent directory's `extensions/{ask-timeout,codex-compaction,opus-cache}.ts` and `check-idle.ts` before copying to `references/pi/`. To change the Codex compaction package, update its version, hash and patch in `apply_pi.py` and `references/codex-compact.patch`. Update settings and model templates selectively. Keep filtered, pinned npm sources, public or loopback endpoints and environment placeholders. Never copy live `models.json`, auth, sessions or databases. Keep `skill-lazy.json` under `~/.config/setup-personal-agent/` for private transfer and automatic merge. Check for secrets, local paths and commands. Test restore with a temporary `PI_CODING_AGENT_DIR`.
 
 ## Claude Code
 

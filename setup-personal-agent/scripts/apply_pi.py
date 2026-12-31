@@ -1,5 +1,5 @@
-"""Restore portable Pi files. Pi itself installs the pinned packages on startup."""
-import argparse, json, os, time
+"""Restore portable Pi files. Pi installs the pinned npm packages on startup; this installs the patched one."""
+import argparse, hashlib, json, os, shutil, subprocess, tempfile, time
 from pathlib import Path
 
 src = Path(__file__).resolve().parents[1] / 'references/pi'
@@ -7,6 +7,11 @@ root = Path(os.environ.get('PI_CODING_AGENT_DIR') or '~/.pi/agent').expanduser()
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--dry-run', action='store_true')
 dry = parser.parse_args().dry_run
+
+# Codex compaction for OpenCodex models: a pinned release plus our patch, so it can read the prompt cache.
+CODEX_COMPACT = '@narumitw/pi-codex-compact@0.57.5'
+CODEX_INTEGRITY = 'sha512-/zEmDdiAJEqVhXhMBspvVGB+0KrkUOM6aGtys9AgYQKo0j8yyBVjXpp7l2/5biBouGwVxeI8PXxZwYykAjFRjw=='
+TUI_KIT = '@narumitw/pi-tui-kit@0.81.1'
 
 
 def merge(old, new):
@@ -34,7 +39,7 @@ def models(old, new):
                 rows.append(model)
                 continue
             row = by_id[model['id']]
-            for key in ('promptCache', 'cost'):
+            for key in ('promptCache', 'cost', 'api'):
                 if key in model:
                     row[key] = model[key]
             if 'promptCacheKeyMode' in model.get('compat', {}):
@@ -55,6 +60,34 @@ def settings(old, new):
         packages.append(lazy)
     old['packages'] = packages + pinned
     return merge(old, new)
+
+
+def install_codex_compact():
+    patch = src.parent / 'codex-compact.patch'
+    target = root / 'dot-packages/codex-compact'
+    stamp = f'{CODEX_COMPACT} {hashlib.sha256(patch.read_bytes()).hexdigest()}\n'
+    marker = target / '.preset'
+    if marker.is_file() and marker.read_text() == stamp:
+        return False
+    print('Would install' if dry else 'Installing', CODEX_COMPACT, 'with patch in', target)
+    if dry:
+        return True
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as work:
+        def run(*cmd, cwd=work):
+            return subprocess.run(cmd, cwd=cwd, check=True, stdout=subprocess.PIPE, text=True).stdout
+        pack, = json.loads(run('npm', 'pack', '--json', '--ignore-scripts', CODEX_COMPACT))
+        if pack['integrity'] != CODEX_INTEGRITY:
+            raise SystemExit(f'Unexpected contents: {CODEX_COMPACT}')
+        run('tar', 'xzf', pack['filename'])
+        package = Path(work) / 'package'
+        run('patch', '-p1', '-i', str(patch), cwd=package)
+        run('npm', 'install', '--ignore-scripts', '--omit=dev', '--legacy-peer-deps', '--no-audit', '--no-fund', TUI_KIT, cwd=package)
+        (package / '.preset').write_text(stamp)
+        if target.exists():
+            target.rename(target.with_name(f'{target.name}.bak-{time.time_ns()}'))
+        shutil.move(str(package), str(target))
+    return True
 
 
 changes = []
@@ -82,6 +115,7 @@ for file in sorted(src.rglob('*')):
         changes.append((target, before, after))
 
 os.umask(0o077)
+installed = install_codex_compact()  # Before the settings that depend on it.
 for target, before, after in changes:
     print('Would restore' if dry else 'Restoring', target)
     if dry:
@@ -98,5 +132,5 @@ for target, before, after in changes:
     temp.replace(target)
     if target.read_bytes() != after:
         raise SystemExit(f'Failed verification: {target}')
-if not changes:
+if not changes and not installed:
     print('Pi preset already matches:', root)
