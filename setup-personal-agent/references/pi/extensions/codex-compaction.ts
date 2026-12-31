@@ -82,6 +82,7 @@ function background(pi: ExtensionAPI) {
     });
     const compaction = await Promise.race([current.done, cancelled]);
     if (compaction === 'cancelled') return { cancel: true };
+    if (!active()) return drop();
     if (!compaction?.firstKeptEntryId || job !== current) return;
     return { compaction: { ...compaction, tokensBefore, details: { ...compaction.details, background: true } } };
   };
