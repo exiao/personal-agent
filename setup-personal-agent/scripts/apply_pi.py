@@ -140,12 +140,15 @@ try:
 except BaseException:
     # Settings, models and extensions depend on each other: put back every file replaced so far.
     for target, before, after in reversed(done):
-        if not target.exists() or target.read_bytes() != after:
-            print('Left alone, changed by someone else:', target)
-        elif before is None:
-            target.unlink()
-        else:
-            target.write_bytes(before)
+        try:
+            if target.read_bytes() != after:
+                print('Left alone, changed by someone else:', target)
+            elif before is None:
+                target.unlink()
+            else:
+                target.write_bytes(before)
+        except OSError as error:  # Keep restoring the rest.
+            print('Could not put back:', target, error)
     raise
 finally:
     for temp, *_ in staged:
