@@ -24,7 +24,7 @@ Start with built-in tools. If catalog size is a measured problem, compare `pi-sk
 
 ## Data and memory
 
-Search original conversations when a past decision matters, in this order. Stop when you have the answer.
+Search the original conversations the owner has authorized when a past decision matters, in this order. Stop when you have the answer.
 
 1. **This machine:** T3 threads through T3's own tools, then local Claude Code, Codex and Pi sessions.
 2. **A private session archive** the owner has connected, such as Vectors, limited to their own sessions.

@@ -13,7 +13,7 @@ Read new owner-authorized history since the last successful cutoff. Separate the
 - Save a preference only when the owner clearly meant it to last.
 - Add a pointer only if it will save a future search. Remove stale ones and archive what you replace.
 - Open the original before relying on a pointer. Commitments belong in the register.
-- Retest one past miss with a fresh worker when capacity allows.
+- Note one past miss worth retesting in the run notes for Execute.
 
 No dispatch or other agents' settings edits. Making no edit is a valid outcome.
 

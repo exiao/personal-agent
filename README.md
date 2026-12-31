@@ -29,7 +29,9 @@ Choose from [23 example responsibilities](setup-personal-agent/references/respon
 
 ## Set up one provider
 
-Use the same skill to configure Pi, Codex or Claude Code by itself. Run `$setup-personal-agent pi --dry-run` to preview the changes, then `$setup-personal-agent pi` to apply them. Replace `pi` with `codex` for the Codex preset. To copy your Claude Code setup to another machine, run `claude snapshot` on the first one and `claude` on the second. [Provider setup](setup-personal-agent/references/providers.md).
+Use the same skill to configure Pi, Codex or Claude Code by itself. Run `$setup-personal-agent pi --dry-run` to preview the changes, then `$setup-personal-agent pi` to apply them. Replace `pi` with `codex` for the Codex preset.
+
+To copy your Claude Code setup to another machine, run `/setup-personal-agent claude snapshot` on the first one. Move `~/.config/setup-personal-agent/claude/` across privately, then run `/setup-personal-agent claude` on the second. [Provider setup](setup-personal-agent/references/providers.md).
 
 ## Clear your open threads
 
