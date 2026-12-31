@@ -1,6 +1,6 @@
 # Decisions
 
-Only the interactive director the owner is talking to asks, never scheduled jobs or workers.
+The interactive director in the owner's chat asks for decisions and records the answers. Brief may list decisions in its report as plain text. Other scheduled jobs and workers never ask. They record what is needed in their run notes or report, and the shared urgent-relay rule still applies.
 
 **Ask.** Show the evidence first. Then ask one self-contained question with two or three short options, recommended first. Name actual outcomes, such as “Students only” or “Anyone with the link”.
 
@@ -11,4 +11,4 @@ Only the interactive director the owner is talking to asks, never scheduled jobs
 3. End the turn with the question as normal text: a short label, the options and your recommendation. Don't reopen the card.
 4. End later updates with a one-line “Waiting on you” list until they answer.
 
-**The answer.** Silence, a timeout, a cancelled card or a deferral approves nothing. Match a late answer to the current item and revision, and recheck holds before acting. Report the result, then close the item only with proof.
+**The answer.** Silence, a timeout, a cancelled card or a deferral approves nothing. Match a late answer to the current item and revision, and recheck holds before acting. For a pull request, record its link and the exact head the owner approved. Report the result, then close the item only with proof.
