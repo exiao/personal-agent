@@ -18,7 +18,7 @@ Start with built-in tools. If catalog size is a measured problem, compare `pi-sk
 
 ## Mac desktop control
 
-Off by default. If a chosen task needs a native Mac app, [desktop control](desktop.md) lets the director hand that one step to Codex, on an unlocked or locked Mac.
+Off by default. If a chosen task needs a native Mac app, [desktop control](desktop.md) lets the director hand off that one step. Codex works on an unlocked or locked Mac. Without Codex, use Pi CuaDriver or Claude Code on an unlocked one.
 
 ## Data and memory
 
