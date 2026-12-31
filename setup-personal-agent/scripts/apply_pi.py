@@ -47,12 +47,12 @@ def package_id(pkg):
 
 
 def settings(old, new):
-    lazy, compact = new.pop('packages')
-    packages = [p for p in old.get('packages', []) if package_id(p) not in
-                (package_id(compact), './dot-packages/pi-cc-compaction')]
+    lazy, *pinned = new.pop('packages')
+    replaced = {package_id(p) for p in pinned} | {'./dot-packages/pi-cc-compaction'}
+    packages = [p for p in old.get('packages', []) if package_id(p) not in replaced]
     if not any(package_id(p) in ('./dot-packages/lazy', package_id(lazy)) for p in packages):
         packages.append(lazy)
-    old['packages'] = packages + [compact]
+    old['packages'] = packages + pinned
     return merge(old, new)
 
 

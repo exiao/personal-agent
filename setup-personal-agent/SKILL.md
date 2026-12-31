@@ -16,7 +16,7 @@ disable-model-invocation: true
 
 1. Read project and provider instructions. Check the host, T3 projects, thread, providers, skills, board and schedules. Check other schedulers only with permission.
 2. Confirm missing choices together. Ask for a name, private workspace, inbox, time zone, [priorities](references/responsibilities.md), allowed projects, exclusions, quiet data sources, providers and usage limits. Default to private drafts and offline tests. Get approval before global edits, installs, migrations or automation.
-3. Back up affected files privately. Reuse the project and inbox without moving the checkout. Ignore `.agent/` in Git before adding preferences, memory, runs, artifacts or archives. Fill the [director template](templates/DIRECTOR.md) as private `DIRECTOR.md`. Include only selected duties, projects, evidence, outputs and review times.
+3. Back up affected files privately. Reuse the project and inbox without moving the checkout. Ignore `.agent/` in Git before adding preferences, memory, runs, artifacts or archives. Copy the [director template](templates/DIRECTOR.md) and its [role files](templates/director/) as private `DIRECTOR.md` and `director/`. Fill in the shared file. Include only selected duties, projects, evidence, outputs and review times.
 4. Use one local board with exclusive claims. Record access steps without credentials. Migrate only confirmed unfinished work. Preserve holds, evidence, dates and dependencies, never permissions. Compare totals and sample records before retiring anything. Get approval before disabling old systems.
 5. Point project instructions to the private playbook. Preserve existing rules, working directories and delegated roles. Never start jobs on session startup. [Connect only required tools](references/integrations.md). Report blockers and continue independent work.
 
@@ -24,7 +24,7 @@ disable-model-invocation: true
 
 - Check for placeholders and tracked private data. If authorized, verify a fresh session reads the workspace without starting work. Flag untested steps.
 - On a disposable board, test exclusive claims, blocked work and persistence across restart. Never restart live services. Serialize single-writer boards explicitly.
-- Simulate an unfinished worker, expired lease, missing artifact, duplicate deadline and held item. Reject duplicate dispatch and false completion. Verify one real artifact opens for the owner.
+- Simulate an unfinished worker, expired lease, missing artifact, duplicate deadline, held item and unanswered question. Reject duplicate dispatch, false completion and assumed approval. Verify one real artifact opens for the owner.
 - Preview a decision-focused morning brief locally. Skip internal IDs and all-clear messages. Send nothing externally.
 
 Explain [job frequency, host needs, notifications and usage](references/t3.md). Schedule only approved jobs, never for files-only requests. Reconcile existing resources by ID. Verify prompts, enabled states, local next runs, inbox and isolation. Track first-run verification and a week-one review on the board, not as extra jobs.

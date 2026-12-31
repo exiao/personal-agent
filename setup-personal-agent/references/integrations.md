@@ -8,6 +8,8 @@ Use T3's provider catalog to verify available routes before delegating. Pi can d
 
 A laptop asleep or disconnected cannot be assumed to run schedules. To use another machine, ask permission to link the environment in T3. Confirm checkout, read access, resources, task state and actual model availability on that machine. Keep one scheduler host and one authoritative register. Loopback on a remote worker is not the director's board. Never transfer the entire credential set. Reconcile old schedules and workers before moving execution. More machines do not imply more subscription capacity.
 
+For work that splits into independent parts, follow [Splitting up work](../templates/director/execute.md#splitting-up-work).
+
 ## Skills and Pi
 
 Use an existing shared skills folder. Inspect current search paths before adding one. For Pi, the user settings `skills` array can include `~/.codex/skills` if that is the chosen source. Merge rather than overwrite, preserve explicit-only flags, and test discovery in a fresh session. Don't replace existing folders with symlinks without consent. Keep personal defaults and provider-specific instructions separate from this distributable skill.

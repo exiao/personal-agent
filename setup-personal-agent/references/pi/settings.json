@@ -7,7 +7,8 @@
     {
       "source": "npm:pi-cc-compaction@0.3.1",
       "extensions": []
-    }
+    },
+    "npm:pi-ask-user@0.19.0"
   ],
   "extensions": [],
   "cacheWarming": "streaming",
