@@ -6,16 +6,16 @@ For Pi and Claude restores, review the script's `--dry-run` first. For inspectio
 
 ## Pi
 
-Run `python3 scripts/apply_pi.py --dry-run`. The target is `$PI_CODING_AGENT_DIR` or `~/.pi/agent`. Existing endpoints and credentials stay local. Check proxy ports and report missing sign-ins. OpenCodex, Hermes, T3 and shared skills require separate setup.
+Run `python3 scripts/apply_pi.py --dry-run`. The target is `$PI_CODING_AGENT_DIR` or `~/.pi/agent`. Existing endpoints and credentials stay local. Check proxy ports and report missing sign-ins. Set up OpenCodex, Hermes, T3 and shared skills separately. Sign in to AllModels in Pi to use the second-opinion model.
 
-After restore, use a trusted directory. Starting Pi resolves npm dependencies. Verify `pi list` shows `pi-skill-lazy@0.5.3` or the local lazy package and **filtered** `pi-cc-compaction@0.3.1`. Keep it filtered. `codex-compaction.ts` loads it once and overrides a private method. `pi-ask-user@0.19.0` adds question cards, and `ask-timeout.ts` closes unanswered ones after three minutes through a hidden option. A card can close while someone is typing. Test both before upgrades.
+After restore, use a trusted directory. Starting Pi resolves npm dependencies. Verify `pi list` shows `pi-skill-lazy@0.5.3` or the local lazy package and **filtered** `pi-cc-compaction@0.3.1`. Keep it filtered. `codex-compaction.ts` loads it once and overrides a private method. `pi-ask-user@0.19.0` adds question cards, and `ask-timeout.ts` closes unanswered ones after three minutes. Keep both packages at these versions and rerun the checks below before upgrading.
 
 ```sh
 agent=${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}
 printf '%s\n' '{"type":"prompt","message":"/check-idle"}' | pi --mode rpc --no-session -e "$agent/check-idle.ts"
 ```
 
-Require `idle checks passed`. At 100K tokens, idle timers count from the last request. OpenCodex GPT uses 22m30s and a 500K threshold. Main Opus 5.6 sessions use 45m and automatic thresholds. Unknown T3 roles fall back to ordinary caching. Use Node with `node:sqlite` for role detection. The test checks timers, not proxy retention.
+Require `idle checks passed`. At 100K tokens, idle timers count from the last request. OpenCodex GPT uses 22m30s and a 500K threshold. Main Opus 5.6 sessions use 45m and automatic thresholds. Unknown T3 roles fall back to ordinary caching. Use Node with `node:sqlite` for role detection.
 
 ### Pi snapshot
 

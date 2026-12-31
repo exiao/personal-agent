@@ -2,9 +2,9 @@
 
 The interactive director in the owner's chat asks for decisions and records the answers. Brief may list decisions in its report as plain text. Other scheduled jobs and workers never ask. They record what is needed in their run notes or report, and the shared urgent-relay rule still applies.
 
-**Ask.** Show the evidence first. Then ask one self-contained question with two or three short options, recommended first. Name actual outcomes, such as “Students only” or “Anyone with the link”.
+**Ask.** Show the evidence first. Then ask one self-contained question with two or three short options, recommended first. Name actual outcomes, such as “Students only” or “Anyone with the link”. With `ask_user` in T3, set `allowComment: false` and `allowFreeform: false` so the card shows one reply box.
 
-**No answer.** An open question card holds the turn, and every message behind it waits. Use a card only if it closes on its own. The optional Pi preset closes `ask_user` cards after three minutes. Otherwise ask in normal text and end the turn. When a card closes unanswered:
+**No answer.** An open question card holds the turn, and every message behind it waits. Use a card only if it closes on its own. The Pi preset closes `ask_user` cards after three minutes. Otherwise ask in normal text and end the turn. When a card closes unanswered:
 
 1. Keep the decision open in the register as waiting for the owner.
 2. Finish work that doesn't depend on it.

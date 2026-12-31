@@ -1,10 +1,23 @@
 # Supervise
 
-Read only, except private run notes. Check due T3 schedules against active threads, the queue, exact workers and outputs. Ignore this run.
+Make sure work reaches the result the owner asked for. Check due schedules, the queue and every conversation that is active, idle or recently finished, on each linked machine. Skip this run.
 
-- A previous success does not prove today's job finished. Inspect the actual artifact, tests, revision and review status. Reuse unchanged evidence only while fresh.
-- Compare results with what the owner asked for, including later corrections. Look for undelivered work, unanswered questions and work that stopped before its last authorized step.
-- Distinguish queued, progressing, missed, failed and blocked. Tell a crash from a deliberate stop.
-- Carry exceptions in run notes with missing proof, next safe action and due time until resolved. Flag repeated stalls after two checks.
+**Look for**
 
-Never launch, retry or edit tasks. Leave recovery steps for Execute.
+- Work that stopped early: a confirmed bug nobody is fixing, a patch without a pull request, or a finished pull request nobody asked the owner to merge.
+- Unanswered questions, undelivered results and answers from the owner that never reached the worker.
+- Two workers on the same problem.
+- Jobs that reported success without the actual artifact, tests or revision to show for it.
+
+Compare results with the owner's own words, including later corrections. Reuse unchanged evidence while it is fresh. Tell a crash from a deliberate stop.
+
+**Recover work that is already authorized**
+
+- Running but off track: send its owner one message with the gap and the next step.
+- Stopped with work left: check holds, claims and capacity, then resume the original conversation with `t3_thread_send`.
+- Duplicates: keep one owner and send the other's evidence there.
+- New work, or an owner that can't resume: leave it for Execute.
+
+Bring decisions to the owner under the shared message rules. Leave healthy work, deliberate stops and pending approvals alone. If desktop control is set up, report a pending desktop step's state for Execute. Never retire it or send it again.
+
+Record exceptions in run notes with the missing proof, next action and due time until resolved. Flag repeated stalls after two checks.

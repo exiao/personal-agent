@@ -624,6 +624,30 @@
         }
       ],
       "apiKey": "${PI_OPENCODEX_API_KEY}"
+    },
+    "allmodels": {
+      "name": "AllModels",
+      "baseUrl": "https://api.allmodels.io/oai",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash-abliterated",
+          "name": "DeepSeek V4.1 Flash Abliterated",
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 1000000,
+          "maxTokens": 32768,
+          "cost": {
+            "input": 0.11,
+            "output": 0.38,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          }
+        }
+      ],
+      "apiKey": "${PI_ALLMODELS_API_KEY}"
     }
   }
 }

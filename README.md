@@ -1,6 +1,6 @@
 # Personal Agent
 
-Set up a personal AI assistant that works across projects, remembers decisions and brings you one morning briefing. The [setup skill](setup-personal-agent/SKILL.md) walks you through choosing goals, permissions and a schedule. It doesn't run a service or grant access to your accounts.
+Turn the coding agent you already use into a personal director. Give it goals in one chat. It delegates the work, checks the results, remembers your decisions and sends you one briefing each morning.
 
 ## Get started
 
@@ -8,22 +8,33 @@ Paste this into T3 Code, Pi, Codex or Claude Code:
 
 > Read https://github.com/exiao/personal-agent and install the setup-personal-agent skill for my agent. Ask about my priorities, time zone and approval limits. Show me a sample morning briefing before enabling any automation.
 
-Or [download the ZIP](https://github.com/exiao/personal-agent/archive/refs/heads/main.zip), extract it and follow the [installation instructions](setup-personal-agent/README.md). Copy only the inner `setup-personal-agent` folder.
-
-## Optional provider setup
-
-Use the same skill to configure just one provider without creating schedules. Start with `$setup-personal-agent pi --dry-run`, then `$setup-personal-agent pi` to restore. Substitute `codex` for the Codex preset or `claude` to restore your own private snapshot. Use `claude snapshot` on the source machine first. See [provider setup](setup-personal-agent/references/providers.md) for dependencies, verification and private files.
+Or [download the ZIP](https://github.com/exiao/personal-agent/archive/refs/heads/main.zip) and follow the [installation steps](setup-personal-agent/README.md).
 
 ## What it does
 
-| Job | Suggested schedule | Purpose |
+| Job | Schedule | Purpose |
 | --- | --- | --- |
-| Supervise | Hourly | Check that work actually finished and flag blockers. |
-| Execute | Every three hours | Advance priorities, delegate work and verify results. |
-| Remember | Daily | Keep decisions and preferences current. |
-| Review | Daily, before Brief | Check open pull requests and prepare decisions. Never merges. |
-| Brief | Each morning | Bring you decisions, finished work and today's priorities. |
+| Supervise | Hourly | Find work that stopped early and get it moving again. |
+| Execute | Every three hours | Advance your priorities, delegate work and verify results. |
+| Remember | 1:30 AM | Keep your preferences and past decisions easy to find. |
+| Review | 3:00 AM | Catch pull requests and decisions that were missed. |
+| Brief | 9:30 AM | Bring you decisions, finished work and today's priorities. |
 
-Choose from [23 example responsibilities](setup-personal-agent/references/responsibilities.md) or define your own. Start with one or two. The [director template](setup-personal-agent/templates/DIRECTOR.md) holds the shared rules, with one short file per job. It defaults to private drafts and offline tests. Keep your personalized copy outside this repository.
+- **One inbox.** Decisions and finished work come to a single chat. Job threads close themselves when they finish.
+- **Same-day pull requests.** You're asked to merge as soon as reviews and checks pass.
+- **Memory you can trace.** The agent searches your original conversations and links to where you made a decision.
+- **Mac apps.** It can hand a step to Codex, Pi or Claude Code when a task needs a native app. [Set up desktop control](setup-personal-agent/references/desktop.md).
 
-[T3 Code setup](setup-personal-agent/references/t3.md) · [Optional integrations](setup-personal-agent/references/integrations.md)
+Choose from [23 example responsibilities](setup-personal-agent/references/responsibilities.md) or write your own. Start with one or two. The [director template](setup-personal-agent/templates/DIRECTOR.md) holds the shared rules, with one short file per job. It starts with private drafts and offline tests, and you decide what else it can do.
+
+## Set up one provider
+
+Use the same skill to configure Pi, Codex or Claude Code by itself. Run `$setup-personal-agent pi --dry-run` to preview the changes, then `$setup-personal-agent pi` to apply them. Replace `pi` with `codex` for the Codex preset.
+
+To copy your Claude Code setup to another machine, run `/setup-personal-agent claude snapshot` on the first one. Move `~/.config/setup-personal-agent/claude/` across privately, then run `/setup-personal-agent claude` on the second. [Provider setup](setup-personal-agent/references/providers.md).
+
+## Clear your open threads
+
+[closeout-threads](closeout-threads/SKILL.md) is a separate skill for T3 Code. It reads every open conversation, moves unfinished work forward and closes the ones that are done. Install the `closeout-threads` folder the same way, then run `$closeout-threads`.
+
+[T3 Code setup](setup-personal-agent/references/t3.md) · [Integrations](setup-personal-agent/references/integrations.md)
