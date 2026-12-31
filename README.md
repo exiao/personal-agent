@@ -26,4 +26,4 @@ Use the same skill to configure just one provider without creating schedules. St
 
 Choose from [23 example responsibilities](setup-personal-agent/references/responsibilities.md) or define your own. Start with one or two. The [director template](setup-personal-agent/templates/DIRECTOR.md) holds the shared rules, with one short file per job. It defaults to private drafts and offline tests. Keep your personalized copy outside this repository.
 
-[T3 Code setup](setup-personal-agent/references/t3.md) · [Optional integrations](setup-personal-agent/references/integrations.md)
+[T3 Code setup](setup-personal-agent/references/t3.md) · [Mac desktop control](setup-personal-agent/references/desktop.md) · [Optional integrations](setup-personal-agent/references/integrations.md)

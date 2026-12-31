@@ -16,6 +16,10 @@ Use an existing shared skills folder. Inspect current search paths before adding
 
 Start with built-in tools. If catalog size is a measured problem, compare `pi-skill-lazy` with the baseline, including discovery of hidden eligible skills. Consider `pi-web-access` only for approved public searches, with cookies off and retrieval-only mode. Third-party code can read local data. Review source, pin versions and test in a disposable profile before global use. Don't replace core prompts or tools based on leaderboard scores alone. Measure task success, overhead and cost separately. Optional reading: [Pi packages](https://pi.dev/packages) and [Oppi research](https://huggingface.co/blog/harness-hub/introducing-oppi-a-pi-plugin-optimized-for-the-har).
 
+## Mac desktop control
+
+Off by default. If a chosen task needs a native Mac app, [desktop control](desktop.md) lets the director hand that one step to Codex, on an unlocked or locked Mac.
+
 ## Data and memory
 
 For T3 history use native thread tools. For other sessions use the owner's authorized read-only source, for example Vectors MCP scoped to `mine`, then an approved Traces.com or original local history fallback. No automatic collectors, account linking, context sync or uploads. Retrieve metadata first, then the relevant exchange, then tool evidence only if needed. Deduplicate forks by original event ID and timestamp. A launch is not a result. Exclude injected messages, background receipts and other people's content from personal learning. Preserve references privately.
