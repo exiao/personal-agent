@@ -86,12 +86,13 @@ Third-party messages: leave every email, post, comment, reply, form, invitation 
                 cwds=[str(ROOT / key)], created_at=int(now * 1000), updated_at=int(now * 1000)), due
 
 
-def submit(key, brief):
+def submit(key, brief, allow_locked=False):
     require(isinstance(brief, dict) and set(brief) == {'app', 'action', 'verify', 'stop'}, 'wrong scope fields')
     for field, value in brief.items():
         require(isinstance(value, str) and value.strip() and value.isprintable() and len(value) <= 500,
                 'invalid ' + field)
     native = locked()
+    require(allow_locked or not native, 'Mac is locked and locked use was not authorized')
     job, due = None, None
     if native:
         subprocess.run(['/usr/bin/pgrep', '-x', '-u', str(os.getuid()), 'ChatGPT'], check=True,
@@ -160,10 +161,13 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('verb', choices=['submit', 'begin', 'status', 'retire'])
     cli.add_argument('step', help='Board ID plus stable step number, e.g. 123-1')
+    cli.add_argument('--allow-locked', action='store_true',
+                     help='submit only: the owner approved locked use for this step')
     args = cli.parse_args()
+    require(args.verb == 'submit' or not args.allow_locked, '--allow-locked is only for submit')
     require(re.fullmatch('[1-9][0-9]{0,15}-[1-9][0-9]{0,5}', args.step), 'invalid step')
     key = PREFIX + args.step
-    action = {'submit': lambda k: submit(k, json.load(sys.stdin)), 'begin': begin, 'status': status, 'retire': retire}
+    action = {'submit': lambda k: submit(k, json.load(sys.stdin), args.allow_locked), 'begin': begin, 'status': status, 'retire': retire}
     ROOT.mkdir(parents=True, exist_ok=True)
     with (ROOT / '.guard').open('a') as guard:
         fcntl.flock(guard, fcntl.LOCK_EX | fcntl.LOCK_NB)

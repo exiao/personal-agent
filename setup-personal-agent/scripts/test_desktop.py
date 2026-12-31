@@ -43,8 +43,15 @@ class TestDesktop(unittest.TestCase):
         self.assertRaises(FileExistsError, d.submit, KEY, BRIEF)
         self.assertFalse((d.ROOT/'active').exists())
 
+    def test_locked_needs_permission(self):
+        with self.assertRaisesRegex(ValueError, 'not authorized'):
+            d.submit(KEY, BRIEF)
+        self.assertFalse((d.ROOT/KEY).exists())
+        self.assertFalse((d.CODEX/'automations'/KEY).exists())
+        self.assertEqual(d.submit(KEY, BRIEF, True)['route'], 'native')
+
     def test_one_shot(self):
-        result = d.submit(KEY, BRIEF)
+        result = d.submit(KEY, BRIEF, True)
         self.assertEqual(result['route'], 'native')
         job = d.read(KEY)['job']
         config = d.CODEX/'automations'/KEY/'automation.toml'
@@ -65,10 +72,10 @@ class TestDesktop(unittest.TestCase):
         self.db.commit()
         d.retire(KEY)
         self.assertIn('status = "PAUSED"', config.read_text())
-        self.assertRaises(ValueError, d.submit, KEY, BRIEF)
+        self.assertRaises(ValueError, d.submit, KEY, BRIEF, True)
 
     def test_no_registration(self):
-        result = d.submit(KEY, BRIEF)
+        result = d.submit(KEY, BRIEF, True)
         self.db.execute('INSERT INTO automation_runs VALUES(?,?,?)', (KEY, 'thread', 'IN_PROGRESS'))
         self.db.commit()
         with patch.object(d.time, 'time', return_value=result['due']+2):
@@ -76,16 +83,16 @@ class TestDesktop(unittest.TestCase):
         self.assertFalse(d.status(KEY)['begun'])
 
     def test_missing_run_recovery(self):
-        result = d.submit(KEY, BRIEF)
+        result = d.submit(KEY, BRIEF, True)
         self.assertRaises(ValueError, d.retire, KEY)
         with patch.object(d.time, 'time', return_value=result['expires']):
             d.retire(KEY)
         self.assertFalse((d.ROOT/'active').exists())
-        self.assertRaises(FileExistsError, d.submit, KEY, BRIEF)
+        self.assertRaises(FileExistsError, d.submit, KEY, BRIEF, True)
 
     def test_failed_reservation_is_not_active(self):
         with patch.object(d.os, 'link', side_effect=OSError):
-            self.assertRaises(OSError, d.submit, KEY, BRIEF)
+            self.assertRaises(OSError, d.submit, KEY, BRIEF, True)
         self.assertFalse((d.ROOT/'active').exists())
         self.assertFalse((d.CODEX/'automations'/KEY).exists())
 
