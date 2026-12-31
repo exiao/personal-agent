@@ -16,10 +16,18 @@ planner.plan = function (ctx: IdleContext) {
   if (this.ready(ctx)) return { due: c.at + idleDelayMs(c.ttlMs), requestAt: c.at };
 };
 
+// True when something was edited or removed after leafId from the part of the chat leafId had already sent.
+const editedSince = (entries: any[], leafId?: string | null) => {
+  const leaf = entries.findIndex((entry) => entry.id === leafId);
+  return entries.slice(leaf + 1).some((e) => e.type === 'context_edit' && entries.findIndex((entry) => entry.id === e.targetId) <= leaf);
+};
+// pi-cc-compaction stays out when it is turned off or another session shares the process.
+const active = () => loadConfig().compaction && runtime().activeSessions.size <= 1;
+
 // Background compaction: near the limit, ask for pi-cc-compaction's cached summary while the agent keeps
 // working, then use it when Pi compacts. Everything after the summarized request stays word for word.
 function background(pi: ExtensionAPI) {
-  type Job = { model: string; at: number; leafId?: string; abort: AbortController; done: Promise<any> };
+  type Job = { model: string; at: number; leafId?: string | null; abort: AbortController; done: Promise<any> };
   let job: Job | undefined;
   const drop = () => { job?.abort.abort(); job = undefined; };
   const key = (model: any) => `${model?.provider}/${model?.id}`;
@@ -40,8 +48,9 @@ function background(pi: ExtensionAPI) {
     const { model, modelRegistry, sessionManager, cwd, ui } = ctx;
     const tokens = ctx.getContextUsage()?.tokens;
     const limit = limitFor(model);
-    if (job || !tokens || !limit || tokens < limit - lead(limit) || runtime().activeSessions.size > 1) return;
-    if (!forkPlan(sessionManager.getSessionId(), model as any).ok) return;
+    if (job || !tokens || !limit || tokens < limit - lead(limit) || !active()) return;
+    const plan = forkPlan(sessionManager.getSessionId(), model as any);
+    if (!plan.ok) return;
     const abort = new AbortController();
     const branchEntries = sessionManager.getBranch();
     // 'manual' keeps this out of the automatic-compaction failure counters; hasUI false keeps it quiet.
@@ -50,10 +59,15 @@ function background(pi: ExtensionAPI) {
       { model, modelRegistry, sessionManager, cwd, ui, hasUI: false },
       { compaction: loadConfig().compaction },
     ).then((result) => result?.compaction, () => undefined);
-    job = { model: key(model), at: tokens, leafId: branchEntries.at(-1)?.id, abort, done };
+    job = { model: key(model), at: tokens, leafId: plan.capture.leafId, abort, done };
   });
 
   return async (event: SessionBeforeCompactEvent, ctx: ExtensionContext) => {
+    if (!active()) return drop();
+    // Never summarize from a request that still holds edited or removed content: Pi's own compaction runs instead.
+    const { captures } = runtime();
+    const sessionId = ctx.sessionManager.getSessionId();
+    if (editedSince(event.branchEntries, captures.get(sessionId)?.leafId)) captures.delete(sessionId);
     const current = job;
     if (!current || event.customInstructions || current.model !== key(ctx.model)) return;
     const { tokensBefore } = event.preparation;
@@ -61,7 +75,7 @@ function background(pi: ExtensionAPI) {
     // Too much arrived since: keeping it all would leave the context nearly full.
     if (!limit || tokensBefore - current.at > 2 * lead(limit)) return;
     const leaf = event.branchEntries.findIndex((entry) => entry.id === current.leafId);
-    if (leaf < 0 || event.branchEntries.slice(leaf + 1).some((e) => e.type === 'compaction' || e.type === 'context_edit')) return;
+    if (leaf < 0 || editedSince(event.branchEntries, current.leafId) || event.branchEntries.slice(leaf + 1).some((e) => e.type === 'compaction')) return;
     const cancelled = new Promise<'cancelled'>((resolve) => {
       if (event.signal.aborted) resolve('cancelled');
       event.signal.addEventListener('abort', () => resolve('cancelled'), { once: true });

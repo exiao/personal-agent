@@ -17,7 +17,7 @@ printf '%s\n' '{"type":"prompt","message":"/check-idle"}' | pi --mode rpc --no-s
 
 Require `idle checks passed`. At 100K tokens, idle timers count from the last request. OpenCodex GPT uses 22m30s and a 500K threshold. Main Opus 5.6 sessions use 45m and automatic thresholds. Unknown T3 roles fall back to ordinary caching.
 
-**Background compaction.** Near the limit, `codex-compaction.ts` prepares a summary from the prompt cache while the agent keeps working. It starts 75K tokens before the limit, or 15% before on smaller limits. Pi uses that summary when it compacts and keeps every later message word for word. If the summary is still running, Pi waits for it. If it fails or no longer fits, Pi runs its normal cached compaction. `/compact` with your own instructions always writes a fresh summary. In Pi threads this replaces T3's own background summary. Run `/reload` in open sessions to pick it up.
+**Background compaction.** Near the limit, `codex-compaction.ts` prepares a summary from the prompt cache while the agent keeps working. It starts 75K tokens before the limit, or 15% before on smaller limits. Pi uses that summary when it compacts and keeps every later message word for word. If the summary is still running, Pi waits for it. If it fails or no longer fits, Pi runs its normal cached compaction. If earlier messages were edited or removed, Pi summarizes the edited chat instead. `/compact` with your own instructions always writes a fresh summary. In Pi threads this replaces T3's own background summary. Run `/reload` in open sessions to pick it up.
 
 Use Node with `node:sqlite` for role detection.
 
