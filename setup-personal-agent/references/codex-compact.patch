@@ -1,0 +1,107 @@
+--- a/package.json
++++ b/package.json
+@@ -23,7 +23,7 @@
+   ],
+   "pi": {
+     "extensions": [
+-      "./dist/index.ts"
++      "./src/index.ts"
+     ]
+   },
+   "scripts": {
+--- a/src/codex-compact.ts
++++ b/src/codex-compact.ts
+@@ -39,7 +39,7 @@
+   requestCheckpoint,
+   resolveCompactionAuth,
+ } from "./compaction-request.js";
+-import { resolveCompactionRoute } from "./model-api.js";
++import { resolveCompactionRoute, usesCodexRequest } from "./model-api.js";
+ import { NativeHandoff, type NativeHandoffOwner, stopNativeCacheWarm } from "./native-handoff.js";
+ import { hasCheckpointMarker, rewriteCheckpointMarker } from "./protocol.js";
+ import { RejectedRoutes, rejectionRouteKey } from "./rejection-state.js";
+@@ -119,7 +119,7 @@
+   const input: unknown[] = payload.input;
+   const index = input.findIndex((item) => isJsonObject(item) && item.type !== "additional_tools");
+   const first = input[index];
+-  if (!isJsonObject(first) || first.role !== "developer" || first.content !== text) return;
++  if (!isJsonObject(first) || (first.role !== "developer" && first.role !== "system") || first.content !== text) return;
+   const compat = model?.compat;
+   if (compat && "supportsMidConvoSystemMessages" in compat && compat.supportsMidConvoSystemMessages) {
+     const inline = input.some(
+@@ -744,7 +744,8 @@
+         const model = ctx.model;
+         const route = resolveCompactionRoute(model, settings);
+         if (
+-          model?.api === "openai-codex-responses" &&
++          model &&
++          usesCodexRequest(model) &&
+           route.kind === "remote" &&
+           route.protocol === "remote-v2" &&
+           head?.role === "system"
+--- a/src/compaction-request.ts
++++ b/src/compaction-request.ts
+@@ -32,7 +32,7 @@
+ } from "./compaction-failure.js";
+ import { waitForCompaction } from "./compaction-ownership.js";
+ import { validateContextManagementHistory } from "./context-management.js";
+-import type { CompactionRoute } from "./model-api.js";
++import { type CompactionRoute, usesCodexRequest } from "./model-api.js";
+ import { type RejectedRoutes, rejectionRouteKey } from "./rejection-state.js";
+ import { type RemoteCompactionRequest, requestRemoteCompaction } from "./remote.js";
+ import type { CodexCompactSettings } from "./settings.js";
+@@ -189,7 +189,7 @@
+   };
+ 
+   try {
+-    const codexV2 = route.protocol === "remote-v2" && model.api === "openai-codex-responses";
++    const codexV2 = route.protocol === "remote-v2" && usesCodexRequest(model);
+     const messages = convertToLlm(current.messages);
+     let context: Context;
+     if (!codexV2 || messages[0]?.role !== "system") {
+--- a/src/model-api.ts
++++ b/src/model-api.ts
+@@ -7,6 +7,13 @@
+   "azure-openai-responses",
+ ] as const;
+ 
++/** Preset patch: opencodex forwards openai-responses to the Codex backend, so it gets the same cache-friendly request. */
++export function usesCodexRequest(model: Model<Api> | undefined): boolean {
++  return (
++    model?.api === "openai-codex-responses" || (model?.api === "openai-responses" && model.provider === "opencodex")
++  );
++}
++
+ export type BuiltInResponsesCompactionApi = (typeof RESPONSES_COMPACTION_APIS)[number];
+ export type ResponsesCompactionApi = BuiltInResponsesCompactionApi;
+ export type ResponsesCompactionProfile = "codex-responses-v1" | "openai-responses-v1";
+@@ -55,5 +62,9 @@
+     apiProfiles?: Readonly<Record<string, "codex-responses-v1">>;
+   },
+ ): CompactionRoute {
++  // Preset patch: pi-cc-compaction owns every other model, including Responses models from other providers.
++  if (model && !(model.provider === "opencodex" && model.api === "openai-responses")) {
++    return { kind: "native", reason: "pi-cc-compaction handles this model" };
++  }
+   return resolveCompactionRouteForApi(model?.api, options);
+ }
+--- a/src/remote-types.ts
++++ b/src/remote-types.ts
+@@ -8,7 +8,7 @@
+   type ProviderHeaders,
+   type Usage,
+ } from "@earendil-works/pi-ai";
+-import type { RemoteCompactionProtocol, ResponsesCompactionProfile } from "./model-api.js";
++import { type RemoteCompactionProtocol, type ResponsesCompactionProfile, usesCodexRequest } from "./model-api.js";
+ import type { JsonObject } from "./protocol.js";
+ 
+ export interface PriorCheckpointPayload {
+@@ -39,7 +39,7 @@
+ }
+ 
+ export function codexReasoningEffort(request: RemoteCompactionRequest) {
+-  if (request.model.api !== "openai-codex-responses") return undefined;
++  if (!usesCodexRequest(request.model)) return undefined;
+   const level = clampThinkingLevel(request.model, request.thinkingLevel ?? "medium");
+   return level === "off" ? "none" : level;
+ }
