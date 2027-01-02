@@ -9,6 +9,7 @@ disable-model-invocation: true
 ## Choose the task
 
 - `pi`, `claude` or `codex`: follow only that [provider's instructions](references/providers.md), then stop. A restore covers that provider's config only. A snapshot saves settings without applying them. Ask which provider if unclear.
+- T3 question expiry only: follow the [expiry guide](references/t3-question-expiry/README.md), then stop.
 - Mac desktop control only: follow [desktop control](references/desktop.md), then stop. Skip provider restores, director setup and scheduling.
 - No target: start director discovery below. Never apply provider presets implicitly.
 - In every path, `--dry-run`, check, inspect and audit mean read-only. Report differences and stop. Never expose secrets or unrelated conversations.
@@ -20,6 +21,8 @@ disable-model-invocation: true
 3. Back up affected files privately. Reuse the project and inbox without moving the checkout. Ignore `.agent/` in Git before adding preferences, memory, runs, artifacts or archives. Copy the [director template](templates/DIRECTOR.md) and its [role files](templates/director/) as private `DIRECTOR.md` and `director/`. Fill in the shared file. Include only selected duties, projects, evidence, outputs and review times.
 4. Use one local board with exclusive claims. Record access steps without credentials. Migrate only confirmed unfinished work. Preserve holds, evidence, dates and dependencies, never permissions. Compare totals and sample records before retiring anything. Get approval before disabling old systems.
 5. Point project instructions to the private playbook. Preserve existing rules, working directories and delegated roles. Never start jobs on session startup. [Connect only required tools](references/integrations.md). If a chosen task needs a native Mac app, offer [desktop control](references/desktop.md) through Codex, Pi or Claude Code and set it up after explicit approval. Link the owner's agents to [one shared instructions file](references/integrations.md#shared-instructions). Report blockers and continue independent work.
+
+For Codex on macOS with T3, check [three-minute question expiry](references/t3-question-expiry/README.md). This separate login job dismisses unanswered native async cards without sending answers or chat. Run the dry run first. Install only with explicit approval for this automation, never during inspection or snapshot. Revalidate after T3 upgrades.
 
 ## Verify before scheduling
 
