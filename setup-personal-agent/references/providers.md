@@ -36,6 +36,8 @@ Verify model, effort, question timeout, output style, cache TTL, environment, pe
 
 ## Codex
 
+For Codex on macOS with T3, check [three-minute question expiry](t3-question-expiry/README.md). This separate login job dismisses unanswered native async cards without sending answers or chat. Run the dry run first. Provider-only restore reports status only. Install separately only with explicit approval for this automation, never during inspection or snapshot. Revalidate after T3 upgrades.
+
 Read `$CODEX_HOME/config.toml` or `~/.codex/config.toml` afresh. Stop on malformed TOML. For inspection, compare in memory only. Preserve model selection, output limits, comments, credentials, profiles, projects, MCP servers and unrelated settings. Flag conflicting overrides.
 
 Merge these defaults without duplicate tables. Put root keys first. Omit the root compaction limit for OpenCodex with Muse.
